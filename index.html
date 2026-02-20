@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata - Sakshi Raj</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .download-btn {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+        }
+        
+        .download-btn::before {
+            content: '⬇';
+            font-size: 16px;
+        }
+        
+        .biodata-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .biodata-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            border-radius: 2px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .info-grid {
+            background: white;
+            border-radius: 0 0 12px 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s ease;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-row:hover {
+            background: #f8f9ff;
+        }
+        
+        .info-label {
+            padding: 16px 24px;
+            background: #f8f9fa;
+            font-weight: 500;
+            color: #495057;
+            border-right: 1px solid #e9ecef;
+            font-size: 14px;
+        }
+        
+        .info-value {
+            padding: 16px 24px;
+            color: #212529;
+            font-weight: 400;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .download-btn {
+                display: none;
+            }
+            
+            .biodata-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 0;
+            }
+            
+            .biodata-card {
+                padding: 20px;
+                border-radius: 16px;
+                margin: 0;
+            }
+            
+            .header {
+                margin-bottom: 25px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+                letter-spacing: 0;
+            }
+            
+            .download-btn {
+                top: 15px;
+                right: 15px;
+                padding: 10px 16px;
+                font-size: 12px;
+                border-radius: 25px;
+            }
+            
+            .section {
+                margin-bottom: 20px;
+            }
+            
+            .section-title {
+                padding: 12px 16px;
+                font-size: 14px;
+                letter-spacing: 0.3px;
+            }
+            
+            .info-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-label {
+                padding: 12px 16px;
+                border-right: none;
+                border-bottom: 1px solid #e9ecef;
+                background: #667eea;
+                color: white;
+                font-weight: 500;
+                font-size: 13px;
+            }
+            
+            .info-value {
+                padding: 12px 16px;
+                font-size: 14px;
+                line-height: 1.4;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+            
+            .biodata-card {
+                padding: 15px;
+                border-radius: 12px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .download-btn {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+                font-size: 11px;
+            }
+            
+            .section-title {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+            
+            .info-label {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+            
+            .info-value {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="download-btn" onclick="downloadPDF()">Download PDF</button>
+    
+    <div class="container">
+        <div class="biodata-card">
+            <div class="header">
+                <h1>BIODATA</h1>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Personal Details</div>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <div class="info-label">Name</div>
+                        <div class="info-value">Sakshi Raj</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Father's Name</div>
+                        <div class="info-value">Vishnu Kumar Gupta</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Mother's Name</div>
+                        <div class="info-value">Pramila Devi</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Date of Birth</div>
+                        <div class="info-value">14 April 2003</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Age</div>
+                        <div class="info-value">21 Years</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Gender</div>
+                        <div class="info-value">Female</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Height</div>
+                        <div class="info-value">5 feet 1 inch</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Caste</div>
+                        <div class="info-value">Tamoli (Magadhiya)</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Religion</div>
+                        <div class="info-value">Hindu</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Nationality</div>
+                        <div class="info-value">Indian</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Marital Status</div>
+                        <div class="info-value">Unmarried</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Family Details</div>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <div class="info-label">Brothers</div>
+                        <div class="info-value">1</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Sisters</div>
+                        <div class="info-value">3</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Family Status</div>
+                        <div class="info-value">Middle Class</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Educational Qualification</div>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <div class="info-label">Highest Qualification</div>
+                        <div class="info-value">Graduate (PPU)</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Subject</div>
+                        <div class="info-value">Economics</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Passing Year</div>
+                        <div class="info-value">2025</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">Contact Details</div>
+                <div class="info-grid">
+                    <div class="info-row">
+                        <div class="info-label">Address</div>
+                        <div class="info-value">Bhagwanganj, Patna - 804454, Patna (Bihar)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function downloadPDF() {
+            // Hide the download button temporarily
+            const downloadBtn = document.querySelector('.download-btn');
+            downloadBtn.style.display = 'none';
+            
+            // Trigger print dialog
+            window.print();
+            
+            // Show the download button again after a short delay
+            setTimeout(() => {
+                downloadBtn.style.display = 'flex';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
